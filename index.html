@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Letter For You 💌</title>
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #ffe8ef;
+      --accent: #e56b8f;
+      --accent-dark: #c94c72;
+      --text-main: #4a353d;
+      --text-muted: #8a6a75;
+      --paper: #fffdf9;
+      --envelope-body: #ffd6e3;
+      --envelope-front: #ffc2d4;
+      --envelope-flap: #ffb3c9;
+      --shadow: 0 18px 40px rgba(196, 88, 122, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 18px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hearts span {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(229, 107, 143, 0.25);
+      font-size: 22px;
+      animation: floatUp linear infinite;
+    }
+
+    .hearts span:nth-child(1) { left: 10%; font-size: 20px; animation-duration: 9s; animation-delay: 0s; }
+    .hearts span:nth-child(2) { left: 28%; font-size: 26px; animation-duration: 11s; animation-delay: -3s; }
+    .hearts span:nth-child(3) { left: 52%; font-size: 18px; animation-duration: 8.5s; animation-delay: -5s; }
+    .hearts span:nth-child(4) { left: 74%; font-size: 24px; animation-duration: 10.5s; animation-delay: -2s; }
+    .hearts span:nth-child(5) { left: 90%; font-size: 22px; animation-duration: 12s; animation-delay: -7s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .top-text {
+      font-size: 12px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-top: 20px;
+      transition: min-height 0.45s ease;
+    }
+
+    .scene.is-open {
+      min-height: 620px;
+      align-items: flex-start;
+    }
+
+    .letter {
+      position: relative;
+      z-index: 1;
+      width: 92%;
+      max-width: 440px;
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(138, 74, 96, 0.12);
+      border: 1px solid rgba(229, 107, 143, 0.2);
+      transform: translateY(68px) scale(0.95);
+      max-height: 170px;
+      overflow: hidden;
+      opacity: 0.85;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.6s ease,
+        opacity 0.45s ease,
+        box-shadow 0.45s ease;
+    }
+
+    .scene.is-open .letter {
+      z-index: 4;
+      transform: translateY(0) scale(1);
+      max-height: 900px;
+      opacity: 1;
+      box-shadow: var(--shadow);
+    }
+
+    .letter-content {
+      padding: 28px 26px 32px;
+      text-align: left;
+      line-height: 1.72;
+      font-size: 0.97rem;
+    }
+
+    .letter-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .letter-content h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .letter-content p {
+      margin-bottom: 13px;
+    }
+
+    .letter-content .closing {
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-top: 16px;
+    }
+
+    .letter-content .signature {
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .envelope {
+      position: absolute;
+      bottom: 8px;
+      z-index: 3;
+      width: 320px;
+      max-width: 90vw;
+      height: 205px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.35s ease, opacity 0.4s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 6px;
+      border-radius: 14px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-body);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 112px solid var(--envelope-flap);
+      transform-origin: top center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+
+    @media (max-width: 360px) {
+      .envelope {
+        width: 280px;
+        height: 185px;
+      }
+      .envelope-flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+        border-top-width: 100px;
+      }
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-front);
+      border-radius: 12px;
+      clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);
+      z-index: 3;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -35%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(201, 76, 114, 0.35);
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .scene.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .scene.is-open .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -35%) scale(0.6);
+    }
+
+    .scene.is-open .envelope {
+      position: relative;
+      bottom: auto;
+      margin-top: 18px;
+      height: 46px;
+      width: auto;
+      max-width: none;
+      background: #fff;
+      color: var(--accent-dark);
+      border: 1px solid rgba(229, 107, 143, 0.35);
+      border-radius: 999px;
+      padding: 0 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(196, 88, 122, 0.12);
+    }
+
+    .scene.is-open .envelope-back,
+    .scene.is-open .envelope-flap,
+    .scene.is-open .envelope-front,
+    .scene.is-open .envelope-seal {
+      display: none;
+    }
+
+    .scene.is-open .envelope::after {
+      content: "Tutup surat";
+    }
+
+    .instruction {
+      margin-top: 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" aria-hidden="true">
+    <span>♡</span>
+    <span>♥️</span>
+    <span>♡</span>
+    <span>♥️</span>
+    <span>♡</span>
+  </div>
+
+  <main class="container">
+
+    <p class="top-text">A LITTLE MESSAGE FOR YOU</p>
+
+    <h1>Hai, Kamu Lea! <span>♡</span></h1>
+
+    <p class="subtitle">
+      Ada sesuatu yang ingin aku sampaikan...
+    </p>
+
+    <div class="scene" id="scene">
+
+      <div class="letter">
+        <div class="letter-content">
+          <p class="letter-label">A LITTLE LETTER</p>
+
+          <h2>Untuk Kamu ♡</h2>
+
+          <p>
+            Hai, seseorang yang spesial!
+          </p>
+
+          <p>
+            Aku tahu mungkin akhir-akhir ini
+            ada banyak hal yang harus kamu hadapi.
+            Ada hari yang terasa mudah, ada juga
+            hari yang membuatmu ingin menyerah.
+          </p>
+
+          <p>
+            Tapi, tolong jangan terlalu keras
+            pada dirimu sendiri, ya.
+          </p>
+
+          <p>
+            Kamu sudah berusaha sejauh ini.
+            Jangan lupa bahwa setiap langkah kecil
+            tetap berarti. it means a lot for you.
+          </p>
+
+          <p>
+            Kalau lelah, istirahatlah.
+            Kalau sedih, tidak apa-apa untuk menangis.
+            Tapi jangan pernah berhenti percaya
+            bahwa hari esok bisa lebih baik.
+          </p>
+
+          <p class="closing">
+            Aku percaya kamu bisa! ♡
+          </p>
+
+          <p class="signature">
+            With love,<br>
+            Someone who cares about you.
+          </p>
+        </div>
+      </div>
+
+      <button class="envelope" id="openButton"
+        aria-label="Buka surat" aria-expanded="false">
+        <span class="envelope-back"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-seal">♥️</span>
+      </button>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+      Klik amplopnya untuk membuka surat 💌
+    </p>
+
+    <p class="footer">Made with love ♡</p>
+
+  </main>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const openButton = document.getElementById("openButton");
+    const instruction = document.getElementById("instruction");
+
+    openButton.addEventListener("click", () => {
+      const isOpen = scene.classList.toggle("is-open");
+      openButton.setAttribute("aria-expanded", String(isOpen));
+      openButton.setAttribute("aria-label", isOpen ? "Tutup surat" : "Buka surat");
+
+      if (isOpen) {
+        instruction.textContent = "Klik tombol di bawah jika ingin menutup surat kembali.";
+      } else {
+        instruction.textContent = "Klik amplopnya untuk membuka surat 💌";
+      }
+    });
+  </script>
+</body>
+</html>
